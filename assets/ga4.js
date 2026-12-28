@@ -1,4 +1,19 @@
 (function () {
+  // X conversion tracking runs on every hostname.
+  if (!window.__xPixelRom6cLoaded) {
+    window.__xPixelRom6cLoaded = true;
+    if (!window.twq) {
+      const twq = window.twq = function () {
+        if (twq.exe) twq.exe.apply(twq, arguments);
+        else twq.queue.push(arguments);
+      };
+      twq.version = '1.1';
+      twq.queue = [];
+      load('https://static.ads-twitter.com/uwt.js');
+    }
+    window.twq('config', 'rom6c');
+  }
+
   const host = location.hostname.replace(/^www\./, '');
   const sites = {
     'gpufix.ca': ['G-R35MHPFKSB', 'https://e.gpufix.ca'],
